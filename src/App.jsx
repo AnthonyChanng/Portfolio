@@ -16,53 +16,59 @@ const interests = [
   { icon: '✦', title: 'Pokémon card chasing', text: 'Hunting for favorite artwork, opening the occasional pack, and growing the collection.' },
 ]
 
+const experience = [
+  { number: '01', title: 'Founder & Lead Developer', meta: 'Alumhub · May 2025 - Mar 2026', description: 'Built and deployed a full-stack student-alumni networking platform serving 5,000+ students across 24 states.', tags: ['React', 'Node.js', 'Firebase', 'Vercel'] },
+  { number: '02', title: 'AI Safety Researcher', meta: 'Factor(U,T) · Jul 2025 - Nov 2025', description: 'Developed a three-stage LLM monitoring pipeline and evaluated an AI-safety protocol across 342 BigCodeBench tasks.', tags: ['LLMs', 'Model evaluation', 'Research'] },
+  { number: '03', title: 'Computer Science Instructor', meta: 'iCode · Sep 2024 - Mar 2026', description: 'Designed and taught project-based programming lessons to more than 50 students, ages 5-12.', tags: ['Python', 'HTML', 'CSS', 'Scratch'] },
+]
+
 const projects = [
-  { number: '01', title: 'Relay', description: 'A collaborative workspace that turns scattered team updates into clear, actionable momentum.', tags: ['React', 'Node.js', 'PostgreSQL'] },
-  { number: '02', title: 'Atlas', description: 'A lightweight trip planner for collecting places, building itineraries, and sharing the journey.', tags: ['Next.js', 'Mapbox', 'TypeScript'] },
-  { number: '03', title: 'Tempo', description: 'A focused productivity app that pairs deep-work sessions with music that matches your pace.', tags: ['React Native', 'Spotify API'] },
+  { number: '01', title: 'Alumhub', meta: 'Student-alumni networking platform', description: 'Scaled a full-stack platform to 5,000+ students and shipped features shaped by feedback from more than 50 trial users.', tags: ['React', 'Node.js', 'Firebase'] },
+  { number: '02', title: 'AI Monitor Research', meta: 'Factor(U,T)', description: 'Built a blue-team monitoring system for detecting malicious task decompositions and co-authored an AAAI workshop paper.', tags: ['LLMs', 'Bootstrap evaluation', 'AUROC'] },
+  { number: '03', title: 'Financial AI Models', meta: 'Inspirit AI', description: 'Developed and compared regression, CNN, LSTM, and BERT models for financial prediction and sentiment analysis.', tags: ['Python', 'BERT', 'CNN', 'LSTM'] },
+  { number: '04', title: 'Poker RL Agent', meta: 'Harvard Computer Society AI Boot Camp', description: 'Implemented a reinforcement-learning agent that learned poker strategies through iterative, reward-based training.', tags: ['Python', 'Reinforcement learning', 'Neural networks'] },
 ]
 
 function App() {
   return (
     <main id="top">
-      <header className="topbar">
-        <a className="wordmark" href="#top">Anthony Channg<span>°</span></a>
-        <nav aria-label="Page sections"><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a></nav>
-        <a className="say-hi" href="mailto:anthony.m.channg@gmail.com">Say hello ↗</a>
-      </header>
-
-      <section className="hero">
-        <p className="eyebrow">Software engineer · New York</p>
-        <h1>Building useful things<br />with a little <em>personality.</em></h1>
-        <div className="hero-bottom">
-          <p>I’m Anthony, a software engineer focused on thoughtful products, clean code, and interfaces that feel effortless.</p>
+      <div className="page">
+        <header className="profile">
+          <div>
+            <h1>Anthony Channg</h1>
+            <p>Computer Science @ Georgia Tech</p>
+            <p>Interested in AI, full-stack products, and thoughtful interfaces.</p>
+          </div>
           <div className="socials">
-            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
+            <a href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
+            <a href="https://linkedin.com/in/anthony-channg" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
             <a href="mailto:anthony.m.channg@gmail.com" aria-label="Email Anthony"><MailIcon /></a>
           </div>
-        </div>
-      </section>
+        </header>
 
-      <div className="page">
-        <section id="about" className="section about">
-          <div className="section-label"><span>01</span> About</div>
-          <div className="about-copy">
-            <p className="lead">I like making complicated ideas feel simple.</p>
-            <div><p>I care about the thoughtful interaction, the clean component, and the moment when a difficult problem finally clicks. I’m happiest working where design and engineering meet.</p><p>Outside of code, I’m usually listening to music, playing video games, or chasing the next card for my Pokémon collection.</p></div>
+        <section id="work" className="section">
+          <div className="section-label"><span>01</span> Experience</div>
+          <div className="project-list">
+            {experience.map((item) => (
+              <article className="project" key={item.title}>
+                <span className="project-number">{item.number}</span>
+                <div className="project-heading"><h2>{item.title}</h2><small>{item.meta}</small></div>
+                <p>{item.description}</p>
+                <div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section id="work" className="section">
-          <div className="section-label"><span>02</span> Selected work</div>
+        <section id="projects" className="section">
+          <div className="section-label"><span>02</span> Projects & research</div>
           <div className="project-list">
             {projects.map((project) => (
               <article className="project" key={project.title}>
                 <span className="project-number">{project.number}</span>
-                <h2>{project.title}</h2>
+                <div className="project-heading"><h2>{project.title}</h2><small>{project.meta}</small></div>
                 <p>{project.description}</p>
                 <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                <span className="project-arrow" aria-hidden="true">↗</span>
               </article>
             ))}
           </div>
@@ -70,7 +76,7 @@ function App() {
 
         <section id="interests" className="section">
           <div className="section-label"><span>03</span> Off screen</div>
-          <h2 className="interests-title">Some things I’m<br />always down to talk about.</h2>
+          <h2 className="interests-title">Beyond code.</h2>
           <div className="interest-list">
             {interests.map((interest) => (
               <article className="interest" key={interest.title}>
