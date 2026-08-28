@@ -76,7 +76,6 @@ function App() {
 
         <section id="interests" className="section">
           <div className="section-label"><span>03</span> Off screen</div>
-          <h2 className="interests-title">Beyond code.</h2>
           <div className="interest-list">
             {interests.map((interest) => (
               <article className="interest" key={interest.title}>
