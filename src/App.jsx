@@ -10,12 +10,6 @@ const MailIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3v-13Zm1.7 1.7 7.3 5.54 7.3-5.54H4.7Zm14.6 9.6V9.33L12 14.87 4.7 9.33v7.47h14.6Z"/></svg>
 )
 
-const interests = [
-  { icon: '♫', title: 'Music', text: 'Always looking for a new song to keep on repeat and a better playlist for the moment.' },
-  { icon: '◈', title: 'Video games', text: 'Competitive games, cozy worlds, and anything that is more fun with friends.' },
-  { icon: '✦', title: 'Pokémon card chasing', text: 'Hunting for favorite artwork, opening the occasional pack, and growing the collection.' },
-]
-
 const experience = [
   { number: '01', title: 'Founder & Lead Developer', meta: 'Alumhub · May 2025 - Mar 2026', description: 'Built and deployed a full-stack student-alumni networking platform serving 5,000+ students across 24 states.', tags: ['React', 'Node.js', 'Firebase', 'Vercel'] },
   { number: '02', title: 'AI Safety Researcher', meta: 'Factor(U,T) · Jul 2025 - Nov 2025', description: 'Developed a three-stage LLM monitoring pipeline and evaluated an AI-safety protocol across 342 BigCodeBench tasks.', tags: ['LLMs', 'Model evaluation', 'Research'] },
@@ -27,6 +21,24 @@ const projects = [
   { number: '02', title: 'AI Monitor Research', meta: 'Factor(U,T)', description: 'Built a blue-team monitoring system for detecting malicious task decompositions and co-authored an AAAI workshop paper.', tags: ['LLMs', 'Bootstrap evaluation', 'AUROC'] },
   { number: '03', title: 'Financial AI Models', meta: 'Inspirit AI', description: 'Developed and compared regression, CNN, LSTM, and BERT models for financial prediction and sentiment analysis.', tags: ['Python', 'BERT', 'CNN', 'LSTM'] },
   { number: '04', title: 'Poker RL Agent', meta: 'Harvard Computer Society AI Boot Camp', description: 'Implemented a reinforcement-learning agent that learned poker strategies through iterative, reward-based training.', tags: ['Python', 'Reinforcement learning', 'Neural networks'] },
+]
+
+const education = [
+  {
+    school: 'Georgia Institute of Technology',
+    degree: 'B.S. Computer Science',
+    location: 'GPA: N/A',
+    dates: '2026 — 2029',
+    href: 'https://www.gatech.edu/',
+  },
+  {
+    school: 'Bridgewater-Raritan High School',
+    degree: 'High School Diploma',
+    location: 'GPA: 4.7',
+    dates: '2022 — 2026',
+    href: 'https://hs.brrsd.org/',
+    mark: 'BR',
+  },
 ]
 
 function App() {
@@ -74,20 +86,30 @@ function App() {
           </div>
         </section>
 
-        <section id="interests" className="section">
-          <div className="section-label"><span>03</span> Off screen</div>
-          <div className="interest-list">
-            {interests.map((interest) => (
-              <article className="interest" key={interest.title}>
-                <span className="interest-icon" aria-hidden="true">{interest.icon}</span>
-                <div><h2>{interest.title}</h2><p>{interest.text}</p></div>
-              </article>
+        <section id="education" className="section">
+          <div className="section-label"><span>03</span> Education</div>
+          <div className="education-grid">
+            {education.map((item) => (
+              <a className="education-card" href={item.href} target="_blank" rel="noreferrer" key={item.school}>
+                <div className="education-card-top">
+                  <span className="education-mark" aria-hidden="true">{item.mark || 'GT'}</span>
+                  <span className="education-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                  <h2>{item.school}</h2>
+                  <p>{item.degree}</p>
+                </div>
+                <div className="education-meta">
+                  <span>{item.location}</span>
+                  <span>{item.dates}</span>
+                </div>
+              </a>
             ))}
           </div>
         </section>
 
         <section className="closing">
-          <p>Have a project, opportunity, or just a good song recommendation?</p>
+          <p>Have a project, opportunity, or idea worth building?</p>
           <a href="mailto:anthony.m.channg@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
         </section>
         <footer><span>© 2026 Anthony Channg</span><a href="#top">Back to top ↑</a></footer>
