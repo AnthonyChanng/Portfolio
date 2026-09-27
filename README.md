@@ -1,20 +1,32 @@
-# React on Vercel
+# Anthony Channg — Portfolio
 
-A Vite-powered React starter configured for Vercel.
+A React and Vite portfolio featuring Lens, AlumHub, AI safety research, work experience, and education.
 
 ## Run locally
 
+Use Node.js 22.12 or newer.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Deploy
+Open the local URL printed by Vite.
 
-Push the project to GitHub and import it at [vercel.com/new](https://vercel.com/new), or run:
+## Build and preview
 
 ```bash
-npx vercel
+npm run build
+npm run preview
 ```
 
-Vercel will detect Vite and use `npm run build` with `dist` as the output directory.
+The production build is written to `dist/`. Preview serves that build locally.
+
+## Update content
+
+- Edit portfolio copy, projects, experience, education, and links in `src/App.jsx`.
+- Edit layout, colors, and responsive styles in `src/styles.css`.
+- Replace `public/Anthony-Channg-Resume.pdf` to update the downloadable résumé, keeping the filename unchanged.
+- Keep the page title, description, and social preview text in `index.html` aligned with the portfolio.
+
+After changes, run `npm run build` and check the preview at desktop and mobile widths, including navigation, contact links, and the résumé download.

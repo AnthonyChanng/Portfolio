@@ -1,120 +1,142 @@
-const GithubIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-)
+const resumeUrl = '/Anthony-Channg-Resume.pdf'
 
-const LinkedinIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.25H3V21h3.5V8.25ZM4.75 3A2.04 2.04 0 1 0 4.75 7.08 2.04 2.04 0 0 0 4.75 3ZM21 13.7c0-3.84-2.05-5.63-4.79-5.63-2.2 0-3.19 1.21-3.74 2.06V8.25H9V21h3.47v-6.31c0-1.67.32-3.29 2.39-3.29 2.04 0 2.07 1.91 2.07 3.4V21H21v-7.3Z"/></svg>
-)
+function Icon({ name, ...props }) {
+  const paths = {
+    arrow: 'M5 12h14M13 6l6 6-6 6',
+    external: 'M7 17 17 7M7 7h10v10',
+    download: 'M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5',
+    mail: 'M3 5h18v14H3zM3 5l9 8 9-8',
+    github: 'M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4c0-1 .1-1.4-.5-2 2.8-.3 5.7-1.4 5.7-6.2A4.8 4.8 0 0 0 19 7.1a4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.6 1.3a12.3 12.3 0 0 0-6.6 0C6.2 3.5 5.1 3.8 5.1 3.8A4.4 4.4 0 0 0 5 7.1a4.8 4.8 0 0 0-1.3 3.3c0 4.8 2.9 5.9 5.7 6.2-.6.6-.6 1.2-.5 2V22',
+    linkedin: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z',
+  }
+  return <svg viewBox="0 0 24 24" fill={name === 'linkedin' ? 'currentColor' : 'none'} stroke={name === 'linkedin' ? 'none' : 'currentColor'} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={paths[name]} /></svg>
+}
 
-const MailIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3v-13Zm1.7 1.7 7.3 5.54 7.3-5.54H4.7Zm14.6 9.6V9.33L12 14.87 4.7 9.33v7.47h14.6Z"/></svg>
-)
+function Tags({ items }) {
+  return <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>
+}
+
+function SectionHeading({ number, label, title, id, children }) {
+  return <div className="section-heading"><div><p className="eyebrow"><span>{number}</span> / {label}</p><h2 id={id}>{title}</h2></div>{children}</div>
+}
 
 const experience = [
-  { number: '01', title: 'Founder & Lead Developer', meta: 'Alumhub · May 2025 - Mar 2026', description: 'Built and deployed a full-stack student-alumni networking platform serving 5,000+ students across 24 states.', tags: ['React', 'Node.js', 'Firebase', 'Vercel'] },
-  { number: '02', title: 'AI Safety Researcher', meta: 'Factor(U,T) · Jul 2025 - Nov 2025', description: 'Developed a three-stage LLM monitoring pipeline and evaluated an AI-safety protocol across 342 BigCodeBench tasks.', tags: ['LLMs', 'Model evaluation', 'Research'] },
-  { number: '03', title: 'Computer Science Instructor', meta: 'iCode · Sep 2024 - Mar 2026', description: 'Designed and taught project-based programming lessons to more than 50 students, ages 5-12.', tags: ['Python', 'HTML', 'CSS', 'Scratch'] },
-]
-
-const projects = [
-  { number: '01', title: 'Alumhub', meta: 'Student-alumni networking platform', description: 'Scaled a full-stack platform to 5,000+ students and shipped features shaped by feedback from more than 50 trial users.', tags: ['React', 'Node.js', 'Firebase'] },
-  { number: '02', title: 'AI Monitor Research', meta: 'Factor(U,T)', description: 'Built a blue-team monitoring system for detecting malicious task decompositions and co-authored an AAAI workshop paper.', tags: ['LLMs', 'Bootstrap evaluation', 'AUROC'] },
-  { number: '03', title: 'Financial AI Models', meta: 'Inspirit AI', description: 'Developed and compared regression, CNN, LSTM, and BERT models for financial prediction and sentiment analysis.', tags: ['Python', 'BERT', 'CNN', 'LSTM'] },
-  { number: '04', title: 'Poker RL Agent', meta: 'Harvard Computer Society AI Boot Camp', description: 'Implemented a reinforcement-learning agent that learned poker strategies through iterative, reward-based training.', tags: ['Python', 'Reinforcement learning', 'Neural networks'] },
-]
-
-const education = [
   {
-    school: 'Georgia Institute of Technology',
-    degree: 'B.S. Computer Science',
-    location: 'GPA: N/A',
-    dates: '2026 — 2029',
-    href: 'https://www.gatech.edu/',
+    company: 'AlumHub',
+    role: 'Founder & Lead Software Developer',
+    dates: 'May 2025 — Mar 2026',
+    location: 'Remote',
+    description: 'Built and deployed a student–alumni networking platform that scaled to 5,000+ students across 24 states.',
+    detail: 'Turned feedback from 50+ trial users into 5+ shipped features, diagnosed production issues, and built data and observability infrastructure with MongoDB, AWS, and Datadog.',
+    tags: ['React', 'Node.js', 'Firebase', 'Vercel'],
   },
   {
-    school: 'Bridgewater-Raritan High School',
-    degree: 'High School Diploma',
-    location: 'GPA: 4.7',
-    dates: '2022 — 2026',
-    href: 'https://hs.brrsd.org/',
-    mark: 'BR',
+    company: 'Factor(U,T)',
+    role: 'AI Safety Researcher',
+    dates: 'Jul 2025 — Nov 2025',
+    location: 'Remote',
+    description: 'Built a three-stage LLM monitoring pipeline and evaluated it across 342 BigCodeBench tasks to study how well monitors detect malicious plans.',
+    detail: 'Measured a drop from 0.96 to 0.52 AUROC with limited context and ran 1,000-iteration bootstrap safety evaluations. Co-authored research accepted to the AAAI Trustworthy Agentic AI Workshop.',
+    tags: ['LLM evaluation', 'AI safety', 'Research'],
+  },
+  {
+    company: 'iCode',
+    role: 'Computer Science Instructor',
+    dates: 'Sep 2024 — Mar 2026',
+    location: 'Bridgewater, NJ',
+    description: 'Taught project-based programming to 50+ students ages 5–12, helping them turn ideas into working programs.',
+    detail: 'Led classes of 10+ students through debugging, algorithmic thinking, and software fundamentals using Python, HTML/CSS, and Scratch.',
+    tags: ['Python', 'HTML / CSS', 'Scratch'],
   },
 ]
+
+const skillGroups = [
+  { label: 'Languages', items: 'Java, Python, JavaScript, SQL, Swift' },
+  { label: 'Frameworks', items: 'React, Node.js, FastAPI, SwiftUI' },
+  { label: 'Tools & platforms', items: 'Firebase, MongoDB, ARKit, Core ML, Git, Vercel' },
+  { label: 'AI & machine learning', items: 'RAG, reinforcement learning, computer vision, LLM evaluation' },
+]
+
+function LensDiagram() {
+  return (
+    <div className="lens-diagram" role="img" aria-label="Lens system overview: recognize medications with on-device vision, retrieve information from over 1,800 OpenFDA records, and add patient context through a FastAPI and MongoDB backend.">
+      <div className="diagram-top"><span className="lens-wordmark"><span className="lens-symbol" />lens</span><span className="diagram-caption">System overview</span></div>
+      <div className="diagram-flow">
+        <div className="flow-step"><span className="flow-number">01</span><div><strong>Recognize</strong><span>On-device medication scanning</span></div><span className="flow-indicator" /></div>
+        <div className="flow-connector"><span>Vision · Core ML · ARKit</span></div>
+        <div className="flow-step"><span className="flow-number">02</span><div><strong>Retrieve</strong><span>1,800+ OpenFDA drug records</span></div><span className="flow-indicator" /></div>
+        <div className="flow-connector"><span>Grounded retrieval + Q&A</span></div>
+        <div className="flow-step"><span className="flow-number">03</span><div><strong>Add context</strong><span>Patient-aware medication checks</span></div><span className="flow-indicator" /></div>
+      </div>
+      <div className="diagram-bottom"><span>SwiftUI → FastAPI → MongoDB</span><span>23 REST endpoints</span></div>
+    </div>
+  )
+}
 
 function App() {
   return (
-    <main id="top">
-      <div className="page">
-        <header className="profile">
-          <div>
-            <h1>Anthony Channg</h1>
-            <p>Computer Science @ Georgia Tech</p>
-            <p>Interested in AI, full-stack products, and thoughtful interfaces.</p>
-          </div>
-          <div className="socials">
-            <a href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
-            <a href="https://linkedin.com/in/anthony-channg" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
-            <a href="mailto:anthony.m.channg@gmail.com" aria-label="Email Anthony"><MailIcon /></a>
-          </div>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <div className="page" id="top">
+        <header className="topbar">
+          <a className="wordmark" href="#top" aria-label="Anthony Channg, back to top">ac<span>.</span></a>
+          <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#about">About</a></nav>
+          <a className="nav-resume" href={resumeUrl} target="_blank" rel="noreferrer">Resume <Icon name="external" /></a>
         </header>
 
-        <section id="work" className="section">
-          <div className="section-label"><span>01</span> Experience</div>
-          <div className="project-list">
-            {experience.map((item) => (
-              <article className="project" key={item.title}>
-                <span className="project-number">{item.number}</span>
-                <div className="project-heading"><h2>{item.title}</h2><small>{item.meta}</small></div>
-                <p>{item.description}</p>
-                <div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <main id="main" tabIndex="-1">
+          <section className="hero" aria-labelledby="intro-heading">
+            <p className="eyebrow hero-eyebrow"><span className="status-dot" /> Computer Science @ Georgia Tech</p>
+            <h1 id="intro-heading">Anthony Channg<span>.</span></h1>
+            <div className="hero-bottom">
+              <div className="hero-copy">
+                <p>I build useful products.<br />And explore what’s next in <em>AI.</em></p>
+                <p className="hero-description">Full-stack development, AI safety research, and a curiosity for turning complex problems into thoughtful software.</p>
+                <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <Icon name="arrow" /></a><a className="text-link" href={resumeUrl} download>Download resume <Icon name="download" /></a></div>
+              </div>
+              <div className="hero-aside"><span className="location">Georgia Tech · Atlanta, GA</span><div className="socials"><a href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer" aria-label="Anthony on GitHub"><Icon name="github" /></a><a href="https://linkedin.com/in/anthony-channg" target="_blank" rel="noreferrer" aria-label="Anthony on LinkedIn"><Icon name="linkedin" /></a><a href="mailto:anthony.m.channg@gmail.com" aria-label="Email Anthony"><Icon name="mail" /></a></div></div>
+            </div>
+            <dl className="highlights"><div><dt>Students reached · AlumHub</dt><dd>5,000<span>+</span></dd></div><div><dt>Benchmark tasks · AI safety</dt><dd>342</dd></div><div><dt>Drug records · Lens</dt><dd>1,800<span>+</span></dd></div></dl>
+          </section>
 
-        <section id="projects" className="section">
-          <div className="section-label"><span>02</span> Projects & research</div>
-          <div className="project-list">
-            {projects.map((project) => (
-              <article className="project" key={project.title}>
-                <span className="project-number">{project.number}</span>
-                <div className="project-heading"><h2>{project.title}</h2><small>{project.meta}</small></div>
-                <p>{project.description}</p>
-                <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              </article>
-            ))}
-          </div>
-        </section>
+          <section className="section" id="projects" aria-labelledby="projects-heading">
+            <SectionHeading number="01" label="Selected work" title="Ideas, built into reality." id="projects-heading"><a className="text-link section-link" href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer">GitHub profile <Icon name="external" /></a></SectionHeading>
+            <article className="featured-project">
+              <div className="featured-copy">
+                <div className="project-meta"><span className="featured-label">Latest project</span><span>Sep 2026</span></div>
+                <h3>Lens<span className="title-period">.</span></h3>
+                <p className="project-subtitle">A spatial clinical copilot.</p>
+                <p className="project-description">An iOS app that connects medication recognition with grounded drug information and patient context.</p>
+                <p className="project-description">Combines on-device scanning, an AR interface, and retrieval-augmented Q&A over 1,800+ OpenFDA drug records.</p>
+                <Tags items={['SwiftUI', 'ARKit', 'Core ML', 'FastAPI', 'MongoDB', 'RAG']} />
+                <details className="project-details"><summary>Inside the build <span className="details-symbol" aria-hidden="true" /></summary><ul><li>Custom Create ML medication recognition, Vision barcode scanning, and OCR.</li><li>A FastAPI and MongoDB backend with 23 REST endpoints.</li><li>Guidance adapted to healthcare professional specialty and scan history, with allergy, medication-overlap, and reconciliation checks.</li></ul></details>
+              </div>
+              <LensDiagram />
+            </article>
+            <div className="project-grid">
+              <article className="project-card"><div className="project-meta"><span>Full-stack platform</span><span>2025 — 2026</span></div><h3>AlumHub</h3><p className="project-description">Connecting students with the alumni who’ve been there. Built and scaled a networking platform across 24 states, with features shaped by real student feedback.</p><p className="project-result"><strong>5,000+</strong> students. <strong>24</strong> states.</p><Tags items={['React', 'Node.js', 'Firebase', 'Vercel']} /></article>
+              <article className="project-card"><div className="project-meta"><span>Machine learning</span><span>Jun 2025</span></div><h3>Reinforcement Learning Poker Agent</h3><p className="project-description">Exploring how an agent learns to make better decisions. Implemented a poker agent using iterative training and reward optimization to develop its strategy.</p><p className="project-result">Learn. Play. <strong>Improve.</strong></p><Tags items={['Python', 'Reinforcement learning', 'Neural networks']} /></article>
+            </div>
+          </section>
 
-        <section id="education" className="section">
-          <div className="section-label"><span>03</span> Education</div>
-          <div className="education-grid">
-            {education.map((item) => (
-              <a className="education-card" href={item.href} target="_blank" rel="noreferrer" key={item.school}>
-                <div className="education-card-top">
-                  <span className="education-mark" aria-hidden="true">{item.mark || 'GT'}</span>
-                  <span className="education-arrow" aria-hidden="true">↗</span>
-                </div>
-                <div>
-                  <h2>{item.school}</h2>
-                  <p>{item.degree}</p>
-                </div>
-                <div className="education-meta">
-                  <span>{item.location}</span>
-                  <span>{item.dates}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
+          <section className="section" id="work" aria-labelledby="work-heading">
+            <SectionHeading number="02" label="Experience" title="Building, researching, teaching." id="work-heading" />
+            <div className="experience-list">{experience.map(item => <article className="experience" key={item.company}><div className="experience-meta"><h3>{item.company}</h3><p>{item.dates}</p><span>{item.location}</span></div><div className="experience-copy"><h4>{item.role}</h4><p>{item.description}</p><p>{item.detail}</p><Tags items={item.tags} /></div></article>)}</div>
+          </section>
 
-        <section className="closing">
-          <p>Have a project, opportunity, or idea worth building?</p>
-          <a href="mailto:anthony.m.channg@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
-        </section>
-        <footer><span>© 2026 Anthony Channg</span><a href="#top">Back to top ↑</a></footer>
+          <section className="section" id="about" aria-labelledby="about-heading">
+            <SectionHeading number="03" label="A little more about me" title="A foundation. A growing toolkit." id="about-heading" />
+            <div className="about-grid">
+              <div className="education"><div className="education-top"><span className="education-mark" aria-hidden="true">GT</span><span className="eyebrow">Education</span></div><h3>Georgia Institute<br />of Technology</h3><p className="degree">B.S. Computer Science <span>Expected May 2029</span></p><p className="education-description">Threads in Artificial Intelligence and Systems & Architecture.</p><p className="coursework"><span>Coursework</span>Data Structures & Algorithms, Discrete Mathematics, Object-Oriented Programming</p><div className="awards"><span>USACO Gold</span><span>Lockheed Martin CodeQuest · Top 10</span></div></div>
+              <dl className="skills">{skillGroups.map(group => <div className="skill-group" key={group.label}><dt>{group.label}</dt><dd>{group.items}</dd></div>)}</dl>
+            </div>
+          </section>
+
+          <section className="contact" aria-labelledby="contact-heading"><div><p className="eyebrow">Let’s connect</p><h2 id="contact-heading">Have something in mind?</h2><p>I’d love to hear about your project, research, or next big idea.</p></div><a className="button contact-button" href="mailto:anthony.m.channg@gmail.com">Say hello <Icon name="external" /></a></section>
+        </main>
+        <footer><span>© {new Date().getFullYear()} Anthony Channg</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
       </div>
-    </main>
+    </>
   )
 }
 
