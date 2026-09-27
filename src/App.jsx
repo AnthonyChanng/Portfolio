@@ -96,7 +96,6 @@ function App() {
               </div>
               <div className="hero-aside"><span className="location">Georgia Tech · Atlanta, GA</span><div className="socials"><a href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer" aria-label="Anthony on GitHub"><Icon name="github" /></a><a href="https://linkedin.com/in/anthony-channg" target="_blank" rel="noreferrer" aria-label="Anthony on LinkedIn"><Icon name="linkedin" /></a><a href="mailto:anthony.m.channg@gmail.com" aria-label="Email Anthony"><Icon name="mail" /></a></div></div>
             </div>
-            <dl className="highlights"><div><dt>Students reached · AlumHub</dt><dd>5,000<span>+</span></dd></div><div><dt>Benchmark tasks · AI safety</dt><dd>342</dd></div><div><dt>Drug records · Lens</dt><dd>1,800<span>+</span></dd></div></dl>
           </section>
 
           <section className="section" id="projects" aria-labelledby="projects-heading">
