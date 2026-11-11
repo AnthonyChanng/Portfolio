@@ -53,8 +53,8 @@ const experience = [
 const skillGroups = [
   { label: 'Languages', items: 'Java, Python, JavaScript, SQL, Swift' },
   { label: 'Frameworks', items: 'React, Node.js, FastAPI, SwiftUI' },
-  { label: 'Tools & platforms', items: 'Firebase, MongoDB, ARKit, Core ML, Git, Vercel' },
-  { label: 'AI & machine learning', items: 'RAG, reinforcement learning, computer vision, LLM evaluation' },
+  { label: 'Tools & platforms', items: 'PostgreSQL, Firebase, MongoDB, ARKit, Core ML, Git, Vercel' },
+  { label: 'AI & machine learning', items: 'XGBoost, SHAP, RAG, reinforcement learning, computer vision, LLM evaluation' },
 ]
 
 function LensDiagram() {
@@ -70,6 +70,21 @@ function LensDiagram() {
       </div>
       <div className="diagram-bottom"><span>SwiftUI → FastAPI → MongoDB</span><span>23 REST endpoints</span></div>
     </div>
+  )
+}
+
+function ImpactEvaluation() {
+  const benchmarks = [
+    { label: 'Constant-prior baseline', value: 0.6931 },
+    { label: 'Calibrated XGBoost', value: 0.6356 },
+  ]
+  return (
+    <figure className="impact-evaluation" aria-labelledby="impact-evaluation-title">
+      <figcaption id="impact-evaluation-title"><span className="diagram-caption">Model evaluation</span><strong>Predict the next round.</strong><span>Pre-round information. Chronological evaluation.</span></figcaption>
+      <dl className="impact-metrics"><div><dt>Held-out rounds</dt><dd>39,585</dd></div><div><dt>Lower log loss vs. prior</dt><dd>8.3<span>%</span></dd></div></dl>
+      <div className="impact-benchmarks"><p className="diagram-caption">Log loss · lower is better</p>{benchmarks.map((benchmark, i) => <div className={`impact-benchmark ${i === 1 ? 'selected' : ''}`} key={benchmark.label}><div><span>{benchmark.label}</span><strong>{benchmark.value.toFixed(4)}</strong></div><div className="benchmark-track" aria-hidden="true"><span style={{ width: `${benchmark.value / 0.75 * 100}%` }} /></div></div>)}</div>
+      <p className="impact-evaluation-note">Both models evaluated on the same held-out rounds. Professional matches from 2020–2022.</p>
+    </figure>
   )
 }
 
@@ -100,9 +115,22 @@ function App() {
 
           <section className="section" id="projects" aria-labelledby="projects-heading">
             <SectionHeading number="01" label="Selected work" title="Ideas, built into reality." id="projects-heading"><a className="text-link section-link" href="https://github.com/AnthonyChanng" target="_blank" rel="noreferrer">GitHub profile <Icon name="external" /></a></SectionHeading>
+            <article className="featured-project impact-project" aria-labelledby="impact-project-title">
+              <div className="featured-copy">
+                <div className="project-meta"><span className="featured-label">Latest project</span><span>2026</span></div>
+                <h3 id="impact-project-title">ImpactAI<span className="title-period">.</span></h3>
+                <p className="project-subtitle">Performance, explained.</p>
+                <p className="project-description">A full-stack analytics platform for historical professional VALORANT, built around 132,280 player-game records across 13,228 games.</p>
+                <p className="project-description">Connects pre-round win predictions, SHAP-based player-model explanations, and contextual peer comparisons in a React dashboard.</p>
+                <Tags items={['Python', 'React', 'FastAPI', 'PostgreSQL', 'XGBoost', 'SHAP']} />
+                <details className="project-details"><summary>Inside the build <span className="details-symbol" aria-hidden="true" /></summary><ul><li>Series-grouped chronological splits, training-only preprocessing, and separate model selection and calibration.</li><li>A calibrated round model with 0.6356 held-out log loss and 0.6650 ROC-AUC, compared against simple baselines.</li><li>Evidence-grounded coaching that compares earlier same-agent performances and links review priorities to source records.</li><li>The contextual performance index is heuristic; postgame association and SHAP explanations do not establish causal player impact.</li></ul></details>
+                <div className="project-actions"><a className="text-link" href="https://github.com/AnthonyChanng/ImpactAI" target="_blank" rel="noreferrer">Project repository <Icon name="github" /></a><span className="project-status">Hosted demo planned</span></div>
+              </div>
+              <ImpactEvaluation />
+            </article>
             <article className="featured-project">
               <div className="featured-copy">
-                <div className="project-meta"><span className="featured-label">Latest project</span><span>Sep 2026</span></div>
+                <div className="project-meta"><span className="featured-label">Featured project</span><span>Sep 2026</span></div>
                 <h3>Lens<span className="title-period">.</span></h3>
                 <p className="project-subtitle">A spatial clinical copilot.</p>
                 <p className="project-description">An iOS app that connects medication recognition with grounded drug information and patient context.</p>

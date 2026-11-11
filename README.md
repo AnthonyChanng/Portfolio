@@ -1,6 +1,6 @@
 # Anthony Channg — Portfolio
 
-A React and Vite portfolio featuring Lens, AlumHub, AI safety research, work experience, and education.
+A React and Vite portfolio featuring ImpactAI, Lens, AlumHub, AI safety research, work experience, and education.
 
 ## Run locally
 
