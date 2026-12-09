@@ -23,7 +23,7 @@ function SectionHeading({ number, label, title, id, children }) {
 const experience = [
   {
     company: 'Envite',
-    role: 'Frontend Engineering Intern',
+    role: 'Software Engineering Intern',
     dates: 'Incoming — Spring 2027',
     location: 'Remote',
     description: 'Joining the mobile team to build features for Envite’s consumer-facing iOS app in React Native.',
@@ -34,8 +34,8 @@ const experience = [
     role: 'Founder & Lead Software Developer',
     dates: 'May 2025 — Mar 2026',
     location: 'Remote',
-    description: 'Founded and built a full-stack student–alumni networking platform that grew to 5,000+ student signups across 24 states, so students could find and message alumni from their schools.',
-    detail: 'Ran a 50+ user beta and turned its feedback into 5+ shipped features, including threaded messaging. Cut account page and feed load times from 8 s to 2 s by indexing MongoDB lookups, and ended duplicate accounts across email and Google sign-in by linking Firebase credentials to one identity.',
+    description: 'Founded and built a student–alumni networking platform that reached 5,000+ student signups across 24 states, helping students find and message alumni from their own schools.',
+    detail: 'Ran a 50+ user beta and shipped 5 features from its feedback, including threaded messaging, growing the platform 28%. Cut feed and account load times 75%, from 8 s to 2 s, by profiling MongoDB query plans and indexing user and post lookups, and ended duplicate email and Google accounts by linking Firebase credentials to one identity, verified server-side.',
     tags: ['React', 'Node.js', 'MongoDB', 'Firebase'],
   },
   {
@@ -44,16 +44,16 @@ const experience = [
     dates: 'Jul 2025 — Nov 2025',
     location: 'Remote',
     description: 'Second author of “Factor(U,T): Controlling Untrusted AI by Monitoring their Plans,” accepted to the AAAI 2026 Workshop on Trust and Control in Agentic AI.',
-    detail: 'Designed blue-team monitoring prompts for a three-stage AI control pipeline that screens untrusted models’ code for hidden backdoors, evaluated across 342 BigCodeBench tasks. Showed that monitors seeing only task decompositions detect backdoors near chance (0.52 AUROC) while code-aware monitors reach 0.96, with 1,000-iteration bootstrap confidence intervals.',
+    detail: 'Designed blue-team monitor prompts for a three-stage AI control pipeline that screens untrusted models’ code for hidden backdoors, evaluated on 342 BigCodeBench tasks. Showed that code-aware monitors catch backdoors far better than plan-only monitors (0.96 against 0.52 AUROC, with 1,000-iteration bootstrap confidence intervals), cutting attack success rate from 13.2% to 1.2%.',
     tags: ['AI control', 'LLM evaluation', 'Research'],
   },
 ]
 
 const skillGroups = [
   { label: 'Languages', items: 'Python, TypeScript, JavaScript, Go, Swift, Java, SQL' },
-  { label: 'Frameworks & libraries', items: 'React, React Native, Next.js, Node.js, FastAPI, SwiftUI, ARKit, Vision, Core ML' },
-  { label: 'Databases & infrastructure', items: 'PostgreSQL, MongoDB, Firebase, Docker, GitHub Actions, Playwright, Vercel, Git' },
-  { label: 'AI & machine learning', items: 'XGBoost, SHAP, RAG, computer vision, LLM evaluation' },
+  { label: 'Web & mobile', items: 'React, React Native, Next.js, SwiftUI, ARKit, Xcode' },
+  { label: 'Backend & infrastructure', items: 'Node.js, FastAPI, PostgreSQL, MongoDB, Firebase, Docker, GitHub Actions, Playwright, Vercel, Git' },
+  { label: 'AI & machine learning', items: 'XGBoost, SHAP, RAG, Core ML, Vision, computer vision, LLM evaluation' },
 ]
 
 function LensDiagram() {
@@ -74,7 +74,7 @@ function LensDiagram() {
 
 function QueueDiagram() {
   return (
-    <div className="lens-diagram queue-diagram" role="img" aria-label="QueueFlow job lifecycle: a job is enqueued over HTTP or inside the caller's transaction, claimed in a batch under a lease, run while heartbeats renew the lease, and recovered by another worker if its lease expires. In a test, 8 concurrent claimers over 10,000 jobs claimed each job exactly once.">
+    <div className="lens-diagram queue-diagram" role="img" aria-label="QueueFlow job lifecycle: a job is enqueued over HTTP or inside the caller's transaction, claimed in a batch under a lease, run while heartbeats renew the lease, and recovered by another worker if its lease expires. In ten chaos runs of 50,000 jobs each, 132 worker kills lost no job.">
       <div className="diagram-top"><span className="queue-wordmark"><span className="queue-symbol" />queueflow</span><span className="diagram-caption">Job lifecycle</span></div>
       <div className="diagram-flow">
         <div className="flow-step"><span className="flow-number">01</span><div><strong>Enqueue</strong><span>Over HTTP or inside the caller’s transaction</span></div><span className="flow-indicator" /></div>
@@ -85,7 +85,7 @@ function QueueDiagram() {
         <div className="flow-connector"><span>Lease expired</span></div>
         <div className="flow-step"><span className="flow-number">04</span><div><strong>Recover</strong><span>A crashed worker’s jobs run again</span></div><span className="flow-indicator" /></div>
       </div>
-      <div className="diagram-bottom"><span>Go → PostgreSQL, no broker</span><span>At-least-once delivery</span></div>
+      <div className="diagram-bottom"><span>Go → PostgreSQL, no broker</span><span>132 kills, 0 jobs lost</span></div>
     </div>
   )
 }
@@ -182,14 +182,15 @@ function App() {
             </article>
             <article className="featured-project" aria-labelledby="queue-project-title">
               <div className="featured-copy">
-                <div className="project-meta"><span className="featured-label">In progress</span><span>Nov 2026 — Present</span></div>
+                <div className="project-meta"><span className="featured-label">Benchmarked and chaos-tested</span><span>Nov 2026 — Present</span></div>
                 <h3 id="queue-project-title">QueueFlow<span className="title-period">.</span></h3>
                 <p className="project-subtitle">Background jobs that survive a crash.</p>
                 <p className="project-description">A durable, at-least-once job queue written in Go on PostgreSQL alone, with no Redis or separate broker.</p>
                 <p className="project-description">Workers claim jobs with <code>FOR UPDATE SKIP LOCKED</code>, renew their leases with heartbeats while handlers run, and recover the jobs of workers that crash.</p>
+                <p className="project-description">Measured with PostgreSQL limited to 4 CPUs: 3,170 jobs a second draining a backlog, and no job lost across 132 worker kills over 500,000 jobs.</p>
                 <Tags items={['Go', 'PostgreSQL', 'pgx', 'LISTEN/NOTIFY', 'Docker', 'GitHub Actions']} />
-                <details className="project-details"><summary>Inside the build <span className="details-symbol" aria-hidden="true" /></summary><ul><li>Concurrent claiming, tested against real PostgreSQL: 8 claimers over 10,000 jobs took each job exactly once, with one attempt row per claim.</li><li>Crash recovery, tested with a real process: a worker is killed with <code>kill -9</code> in the middle of a job, and a second worker finishes that job 1.05 s later, once its 1 s lease expires.</li><li>Idempotency keys make a repeated submission return the first job: 16 concurrent identical submissions created one job. Failures retry with full-jitter backoff up to an attempt limit, then the job ends as dead.</li><li>An outcome is recorded only for the current, unexpired lease, and database triggers reject illegal state transitions, even from raw SQL.</li><li>Shutdown drains running jobs and releases the rest. <code>LISTEN/NOTIFY</code> wakes idle workers, with polling as the fallback.</li><li>145 unit tests and subtests and 53 PostgreSQL integration tests run in CI with the race detector. Metrics, an admin CLI, and a benchmark and chaos harness come next, so there are no throughput numbers yet.</li></ul></details>
-                <div className="project-actions"><a className="text-link" href="https://github.com/AnthonyChanng/queueflow" target="_blank" rel="noreferrer">Project repository <Icon name="github" /></a><span className="project-status">Metrics and benchmarks next</span></div>
+                <details className="project-details"><summary>Inside the build <span className="details-symbol" aria-hidden="true" /></summary><ul><li>Throughput: 4 workers drained a backlog at 3,170 jobs/s (2,988 to 3,215 over three runs), and one worker reached 2,294. 16 workers were no faster and 32 were slower, because PostgreSQL’s 4 CPUs were full and completions waited for row locks held by other workers’ claims.</li><li>Chaos: ten runs of 50,000 jobs, with a worker process killed by <code>kill -9</code> every 5 to 10 s. 132 kills lost no job, and a recorded kill explains each of the 2,038 jobs that ran more than once. A killed worker’s jobs were back in the queue a median of 2.0 to 2.1 s later, with a 2 s lease.</li><li>Start latency: at 100 jobs/s, <code>LISTEN/NOTIFY</code> started a job on an idle worker 0.84 ms after it was enqueued at the median (33 ms at p99), against 509 ms with polling once a second. The price is enqueue speed under load: 1,336 jobs/s with notifications and 3,873 without.</li><li>Concurrent claiming: 8 claimers over 10,000 jobs took each job exactly once. Idempotency keys make a repeated submission return the first job: 16 concurrent identical submissions created one job.</li><li>An outcome is recorded only for the current, unexpired lease, and database triggers reject illegal state transitions, even from raw SQL. Failures retry with full-jitter backoff up to an attempt limit, then the job ends as dead.</li><li>Every benchmark run ends with a check that each job ran the number of times it should have, counted by the handler and not by the queue. All 139 runs passed, and five planted bugs each made a run fail.</li><li>240 unit tests and subtests and 81 PostgreSQL integration tests run in CI with the race detector. Prometheus metrics, JSON logs, and an admin command line are built in.</li><li>Limits: every number is from one laptop that the benchmark and PostgreSQL shared, and runs of one setup with 16 or 32 workers differ by up to 56%. The repository records the command, the commit, and the setup behind each figure.</li></ul></details>
+                <div className="project-actions"><a className="text-link" href="https://github.com/AnthonyChanng/queueflow" target="_blank" rel="noreferrer">Project repository <Icon name="github" /></a><a className="text-link" href="https://github.com/AnthonyChanng/queueflow/blob/main/docs/benchmarks.md" target="_blank" rel="noreferrer">Benchmarks and chaos runs <Icon name="external" /></a></div>
               </div>
               <QueueDiagram />
             </article>
