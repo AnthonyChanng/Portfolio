@@ -52,8 +52,8 @@ const experience = [
 const skillGroups = [
   { label: 'Languages', items: 'Python, TypeScript, JavaScript, Go, Swift, Java, SQL' },
   { label: 'Web & mobile', items: 'React, React Native, Next.js, SwiftUI, ARKit, Xcode' },
-  { label: 'Backend & infrastructure', items: 'Node.js, FastAPI, PostgreSQL, MongoDB, Firebase, Docker, GitHub Actions, Playwright, Vercel, Git' },
-  { label: 'AI & machine learning', items: 'XGBoost, SHAP, RAG, Core ML, Vision, computer vision, LLM evaluation' },
+  { label: 'Backend & infrastructure', items: 'Node.js, FastAPI, PostgreSQL, MongoDB, Firebase, Docker, GitHub Actions, Playwright' },
+  { label: 'AI & machine learning', items: 'XGBoost, SHAP, RAG, Core ML, LLM evaluation' },
 ]
 
 function LensDiagram() {
